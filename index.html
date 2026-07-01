@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бортовой компьютер «АПЕКС»</title>
+    <style>
+        body {
+            background-color: #0a0e17;
+            color: #00ffcc;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .computer-screen {
+            background-color: #0c1524;
+            border: 3px solid #00ffcc;
+            box-shadow: 0 0 20px #00ffcc;
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 650px;
+            width: 100%;
+            text-align: center;
+        }
+        h1, h2, h3 {
+            color: #ff0055;
+            text-shadow: 0 0 10px #ff0055;
+            text-transform: uppercase;
+        }
+        h3 {
+            color: #00ffcc;
+            text-shadow: 0 0 5px #00ffcc;
+        }
+        .step {
+            display: none;
+        }
+        .step.active {
+            display: block;
+        }
+        .hint {
+            color: #8899a6;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        .lego-alert {
+            background-color: rgba(255, 0, 85, 0.1);
+            border: 1px dashed #ff0055;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            color: #ff0055;
+            font-weight: bold;
+            text-shadow: 0 0 5px rgba(255, 0, 85, 0.5);
+        }
+        .time-inputs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .time-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .time-box label {
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #8899a6;
+        }
+        input[type="text"], input[type="number"], select {
+            background: #122035;
+            border: 2px solid #00ffcc;
+            color: #ffffff;
+            padding: 10px;
+            font-size: 18px;
+            border-radius: 5px;
+            width: 80%;
+            margin-bottom: 20px;
+            text-align: center;
+            outline: none;
+        }
+        .time-box input {
+            width: 100px;
+            margin-bottom: 0;
+        }
+        button {
+            background-color: #00ffcc;
+            color: #0a0e17;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #ff0055;
+            color: white;
+            box-shadow: 0 0 15px #ff0055;
+        }
+        .error {
+            color: #ff0055;
+            font-weight: bold;
+            margin-top: 15px;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="computer-screen">
+    <h2>Бортовой Компьютер «АПЕКС»</h2>
+    <hr style="border-color: #00ffcc; margin-bottom: 20px;">
+
+    <div class="step active" id="step1">
+        <h3>Вопрос 1: Запуск главного процессора</h3>
+        <p>Для активации систем шаттла рассчитайте, за какое время солнечный свет долетает до Земли.</p>
+        <div style="background: #122035; padding: 15px; border-radius: 5px; margin-bottom: 20px; border: 1px solid #00ffcc;">
+            <b>Бортовые данные:</b><br>
+            • Расстояние от Солнца до Земли: <b>150 000 000 км</b><br>
+            • Скорость света: <b>300 000 км/с</b>
+        </div>
+        <p class="hint">(Подсказка: раздели расстояние на скорость, чтобы узнать секунды, а затем переведи их в минуты и секунды!)</p>
+        
+        <div class="time-inputs">
+            <div class="time-box">
+                <label>Минут</label>
+                <input type="number" id="ans1_min" placeholder="0">
+            </div>
+            <div class="time-box">
+                <label>Секунд</label>
+                <input type="number" id="ans1_sec" placeholder="0">
+            </div>
+        </div>
+        <button onclick="checkStep1()">Ввод данных</button>
+    </div>
+
+    <div class="step" id="step1_lego">
+        <h3>Процессор активирован!</h3>
+        <div class="lego-alert">🚀 ОБНАРУЖЕН СЕКРЕТНЫЙ АНГАР №1!</div>
+        <p>Расчеты верны. Датчики зафиксировали тепловой след в том месте где раньше в доме был огонь.</p>
+        <p>Где-то там спрятан первый корабль твоего космического флота — <b>Звездный Истребитель</b>!</p>
+        <button onclick="nextStep('1_lego', 2)">Корабль найден. Идти дальше</button>
+    </div>
+
+   <div class="step" id="step2">
+        <h3>Вопрос 2: Звездная навигация</h3>
+        <p>Системы запущены, но сбились звездные карты! Найдите и нажмите прямо на <b>Полярную звезду</b>. Помните: на неё указывают две крайние звезды правой стенки ковша Большой Медведицы.</p>
+        
+        <div class="star-container">
+            <svg xmlns="http://www.w3.org/2000/svg" width="320" height="260">
+                <polyline points="30,150 70,145 110,165 150,190 155,230 235,230 235,170 150,190" stroke="rgba(0, 255, 204, 0.3)" stroke-width="2" fill="none" />
+                
+                <circle cx="30" cy="150" r="3.5" fill="#fff" filter="drop-shadow(0 0 3px #fff)" />
+                <circle cx="70" cy="145" r="3.5" fill="#fff" filter="drop-shadow(0 0 3px #fff)" />
+                <circle cx="110" cy="165" r="3.5" fill="#fff" filter="drop-shadow(0 0 3px #fff)" />
+                <circle cx="150" cy="190" r="3.5" fill="#fff" filter="drop-shadow(0 0 3px #fff)" />
+                <circle cx="155" cy="230" r="3.5" fill="#fff" filter="drop-shadow(0 0 3px #fff)" />
+                <circle cx="235" cy="230" r="3.5" fill="#fff" filter="drop-shadow(0 0 3px #fff)" /> 
+                <circle cx="235" cy="170" r="3.5" fill="#fff" filter="drop-shadow(0 0 3px #fff)" /> 
+
+                <circle cx="235" cy="40" r="4" fill="#fff" filter="drop-shadow(0 0 4px #fff)" style="cursor: pointer;" onclick="checkStep2(true)" />
+
+                <circle cx="60" cy="50" r="4" fill="#fff" filter="drop-shadow(0 0 4px #fff)" style="cursor: pointer;" onclick="checkStep2(false)" />
+                <circle cx="120" cy="90" r="4" fill="#fff" filter="drop-shadow(0 0 4px #fff)" style="cursor: pointer;" onclick="checkStep2(false)" />
+                <circle cx="170" cy="45" r="4" fill="#fff" filter="drop-shadow(0 0 4px #fff)" style="cursor: pointer;" onclick="checkStep2(false)" />
+                <circle cx="290" cy="80" r="4" fill="#fff" filter="drop-shadow(0 0 4px #fff)" style="cursor: pointer;" onclick="checkStep2(false)" />
+                <circle cx="285" cy="180" r="4" fill="#fff" filter="drop-shadow(0 0 4px #fff)" style="cursor: pointer;" onclick="checkStep2(false)" />
+                <circle cx="90" cy="220" r="4" fill="#fff" filter="drop-shadow(0 0 4px #fff)" style="cursor: pointer;" onclick="checkStep2(false)" />
+            </svg>
+        </div>
+    </div>
+
+    <div class="step" id="step3">
+        <h3>Вопрос 3: Охлаждение реактора</h3>
+        <p>Внимание! Двигатели шаттла перегрелись после гиперпрыжка. Требуется запустить систему водяного охлаждения.</p>
+        <p>Разгадайте бортовую загадку: <b>Какая планета является самой большой планетой в нашей Солнечной системе?</b></p>
+        <input type="text" id="ans3" placeholder="Введите название планеты...">
+        <br>
+        <button onclick="checkStep3()">Включить охлаждение</button>
+    </div>
+
+    <div class="step" id="step3_lego">
+        <h3>Реактор охлажден!</h3>
+        <div class="lego-alert">🛸 ОБНАРУЖЕН СЕКРЕТНЫЙ АНГАР №2!</div>
+        <p>Правильно, это Юпитер! Компьютер подтверждает: водяная система активирована.</p>
+        <p>Потоки воды вынесли капсулу снабжения туда, где в этом доме всегда можно включить искусственный дождь.</p>
+        <p>Там тебя ждет второй корабль твоего флота — <b>Тяжелый Крейсер Лего</b>. Забери его и возвращайся к экрану.</p>
+        <button onclick="nextStep('3_lego', 4)">Корабль найден. Идти дальше</button>
+    </div>
+
+    <div class="step" id="step4">
+        <h3>Вопрос 4: Парад планет</h3>
+        <p>Впереди плотный пояс астероидов! Чтобы шаттл построил безопасный маршрут, расставьте первые 4 планеты Солнечной системы по порядку их удаления от Солнца:</p>
+        
+        <select id="p1"><option value="">1-я планета</option><option value="Земля">Земля</option><option value="Марс">Марс</option><option value="Меркурий">Меркурий</option><option value="Венера">Венера</option></select>
+        <select id="p2"><option value="">2-я планета</option><option value="Земля">Земля</option><option value="Марс">Марс</option><option value="Меркурий">Меркурий</option><option value="Венера">Венера</option></select>
+        <select id="p3"><option value="">3-я планета</option><option value="Земля">Земля</option><option value="Марс">Марс</option><option value="Меркурий">Меркурий</option><option value="Венера">Венера</option></select>
+        <select id="p4"><option value="">4-я планета</option><option value="Земля">Земля</option><option value="Марс">Марс</option><option value="Меркурий">Меркурий</option><option value="Венера">Венера</option></select>
+        <br><br>
+        <button onclick="checkStep4()">Рассчитать маневр</button>
+    </div>
+
+    <div class="step" id="step5">
+        <h3>Вопрос 5: База снабжения</h3>
+        <p>Шаттл успешно прошел астероиды и подлетел к базе снабжения. Чтобы открыть грузовой отсек, введите точное общее число известных ученым спутников Юпитера. Информация об этом спрятана на базе.</p>
+        <p class="hint">(На базе можно найти инструменты и двухколесные средства передвижения.)</p>
+        <input type="number" id="ans5" placeholder="Введите число спутников...">
+        <br>
+        <button onclick="checkStep5()">Открыть грузовой отсек</button>
+    </div>
+
+    <div class="step" id="step5_lego">
+        <h3>Отсек открыт!</h3>
+        <div class="lego-alert">🛰️ ОБНАРУЖЕН СЕКРЕТНЫЙ АНГАР №3!</div>
+        <p>В глубинах базы снабжения обнаружены обломки еще одного космолета. Ты нашел третий корабль для своей коллекции — <b>Космический Разведчик</b>!</p>
+        <p>Забирай его с базы и возвращайся для финальной разблокировки главного компьютера.</p>
+        <button onclick="nextStep('5_lego', 6)">Корабль найден. Начать финал</button>
+    </div>
+
+    <div class="step" id="step6">
+        <h3>Вопрос 6: Финальный пароль</h3>
+        <p>Остался последний рубеж защиты. Ответьте: какая планета является Самой Горячей в Солнечной системе?.</p>
+        <select id="ans6">
+            <option value="">-- Выберите планету --</option>
+            <option value="Меркурий">Меркурий</option>
+            <option value="Венера">Венера</option>
+            <option value="Земля">Земля</option>
+            <option value="Марс">Марс</option>
+            <option value="Юпитер">Юпитер</option>
+            <option value="Сатурн">Сатурн</option>
+            <option value="Плутон">Плутон</option>
+        </select>
+        <br><br>
+        <button onclick="checkStep6()">Снять блокировку</button>
+    </div>
+
+    <div class="step final-screen" id="final">
+        <h1>🔓 МИССИЯ ВЫПОЛНЕНА!</h1>
+        <p>Все системы шаттла «Апекс» полностью разблокированы!</p>
+        <p style="font-size: 18px; line-height: 1.6; margin-top: 20px; color: #ffffff;">
+            Кадет, твой малый космический флот укомплектован. Но флоту не хватает Главной Флагманской Базы! 
+        </p>
+        <p> <span style="color: #ffcc00; font-size: 24px; text-shadow: 0 0 10px #ffcc00;"><b>Она ждет тебя в самом горячем месте в доме — там, где царит атмосфера Венеры. 🔥</b></span></p>    
+           
+        
+    </div>
+
+    <div class="error" id="error-msg"></div>
+</div>
+
+<script>
+    function showError(text) {
+        const err = document.getElementById('error-msg');
+        err.innerText = text;
+        setTimeout(() => { err.innerText = ''; }, 3000);
+    }
+
+    function nextStep(current, next) {
+        document.getElementById('step' + current).classList.remove('active');
+        document.getElementById('step' + next).classList.add('active');
+        document.getElementById('error-msg').innerText = '';
+    }
+
+    function checkStep1() {
+        const mins = document.getElementById('ans1_min').value;
+        const secs = document.getElementById('ans1_sec').value;
+        if(mins == '8' && secs == '20') { nextStep(1, '1_lego'); } 
+        else { showError('ОШИБКА РАСЧЕТОВ. Проверь деление и перевод секунд в минуты!'); }
+    }
+
+    function checkStep2(isTrue) {
+        if(isTrue) { nextStep(2, 3); } 
+        else { showError('Координаты не совпадают. Это обычная звезда!'); }
+    }
+
+    function checkStep3() {
+        const val = document.getElementById('ans3').value.trim().toLowerCase();
+        if(val === 'юпитер') { nextStep(3, '3_lego'); } 
+        else { showError('Реактор заблокирован. Бортовой компьютер не признает такую планету самой большой.'); }
+    }
+
+    function checkStep4() {
+        const p1 = document.getElementById('p1').value;
+        const p2 = document.getElementById('p2').value;
+        const p3 = document.getElementById('p3').value;
+        const p4 = document.getElementById('p4').value;
+        
+        if(p1 === 'Меркурий' && p2 === 'Венера' && p3 === 'Земля' && p4 === 'Марс') {
+            nextStep(4, 5);
+        } else {
+            showError('Траектория опасна! Планеты стоят не по порядку от Солнца.');
+        }
+    }
+
+    function checkStep5() {
+        const val = document.getElementById('ans5').value;
+        if(val == '95') { nextStep(5, '5_lego'); } 
+        else { showError('Грузовой отсек заблокирован. Проверь число спутников в сарае.'); }
+    }
+
+    function checkStep6() {
+        const val = document.getElementById('ans6').value;
+        if(val === 'Венера') {
+            document.getElementById('step6').classList.remove('active');
+            document.getElementById('final').classList.add('active');
+        } else {
+            showError('Блокировка не снята! На этой планетарной системе недостаточно жарко.');
+        }
+    }
+</script>
+
+</body>
+</html>
